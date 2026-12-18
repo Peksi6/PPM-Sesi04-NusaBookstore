@@ -1,3 +1,4 @@
+
 # NusaBookstore — PPM Sesi 4
 
 ## Identitas Mahasiswa
@@ -21,7 +22,8 @@ NusaBookstore merupakan aplikasi toko buku sederhana berbasis Flutter yang mener
 - Penambahan buku ke keranjang belanja.
 - Badge jumlah buku secara real-time.
 - Penambahan dan pengurangan jumlah buku.
-- Perhitungan total harga secara otomatis.
+- Penghapusan buku ketika jumlah mencapai nol.
+- Perhitungan subtotal dan total harga secara otomatis.
 - Navigasi halaman katalog dan keranjang.
 - Simulasi checkout menggunakan SnackBar.
 - Pengosongan keranjang setelah checkout.
@@ -58,20 +60,40 @@ test/
 └── widget_test.dart
 
 screenshots/
+├── 01_katalog.png
+├── 02_badge_keranjang.png
+├── 03_keranjang.png
+├── 04_light_mode.png
+├── 05_dark_mode.png
+├── 06_checkout.png
+├── 07_widget_test.png
+├── 08_tambah_jumlah.png
+└── 09_kurang_jumlah.png
 ```
 
 ## Cara Menjalankan Aplikasi
 
 1. Pastikan Flutter SDK sudah terinstal.
-2. Buka folder project menggunakan Visual Studio Code.
-3. Instal dependency:
+2. Clone repository GitHub:
+
+```bash
+git clone https://github.com/Peksi6/PPM-Sesi04-NusaBookstore.git
+```
+
+3. Masuk ke folder project:
+
+```bash
+cd PPM-Sesi04-NusaBookstore
+```
+
+4. Instal dependency:
 
 ```bash
 flutter pub get
 ```
 
-4. Hubungkan perangkat Android atau jalankan emulator.
-5. Jalankan aplikasi:
+5. Hubungkan perangkat Android atau jalankan emulator.
+6. Jalankan aplikasi:
 
 ```bash
 flutter run
@@ -79,31 +101,71 @@ flutter run
 
 ## Dokumentasi Aplikasi
 
-### Katalog Buku
+### 1. Katalog Buku
+
+Halaman utama menampilkan empat pilihan buku beserta judul, penulis, harga, dan tombol tambah ke keranjang.
 
 ![Katalog Buku](screenshots/01_katalog.png)
 
-### Badge Keranjang
+### 2. Badge Keranjang
+
+Badge pada ikon keranjang menampilkan jumlah buku yang dipilih dan diperbarui secara otomatis menggunakan Provider.
 
 ![Badge Keranjang](screenshots/02_badge_keranjang.png)
 
-### Keranjang Belanja
+### 3. Keranjang Belanja
+
+Halaman keranjang menampilkan daftar buku yang dipilih, harga satuan, jumlah buku, subtotal, dan total pembayaran.
 
 ![Keranjang Belanja](screenshots/03_keranjang.png)
 
-### Light Mode
+### 4. Light Mode
+
+Tampilan aplikasi menggunakan tema terang yang dikelola melalui ThemeProvider.
 
 ![Light Mode](screenshots/04_light_mode.png)
 
-### Dark Mode
+### 5. Dark Mode
+
+Tampilan aplikasi menggunakan tema gelap. Perubahan tema diterapkan secara global melalui ThemeProvider.
 
 ![Dark Mode](screenshots/05_dark_mode.png)
 
-### Checkout Berhasil
+### 6. Checkout Berhasil
+
+Proses checkout menampilkan notifikasi keberhasilan melalui SnackBar dan mengosongkan seluruh isi keranjang.
 
 ![Checkout](screenshots/06_checkout.png)
 
+### 7. Penambahan Jumlah Buku (+)
+
+Tombol tambah digunakan untuk meningkatkan jumlah buku dalam keranjang. CartProvider memperbarui jumlah buku, subtotal, dan total pembayaran secara otomatis melalui notifyListeners().
+
+![Tambah Jumlah Buku](screenshots/08_tambah_jumlah.png)
+
+### 8. Pengurangan Jumlah Buku (-)
+
+Tombol kurang digunakan untuk mengurangi jumlah buku dalam keranjang. CartProvider memperbarui jumlah buku, subtotal, dan total pembayaran secara otomatis. Apabila jumlah buku mencapai nol, buku tersebut dihapus dari keranjang.
+
+![Kurang Jumlah Buku](screenshots/09_kurang_jumlah.png)
+
 ## Pengujian Aplikasi
+
+### Flutter Analyze
+
+Pemeriksaan source code dilakukan menggunakan perintah:
+
+```bash
+flutter analyze
+```
+
+Hasil pemeriksaan:
+
+```text
+No issues found!
+```
+
+### Flutter Widget Test
 
 Pengujian dilakukan menggunakan Flutter Widget Test dengan perintah:
 
@@ -111,12 +173,12 @@ Pengujian dilakukan menggunakan Flutter Widget Test dengan perintah:
 flutter test --concurrency=1
 ```
 
-| Pengujian | Hasil |
-|---|---|
-| Katalog buku berhasil ditampilkan | Passed |
-| Tambah buku dan total harga keranjang | Passed |
-| Light Mode dan Dark Mode berfungsi | Passed |
-| Checkout berhasil dan keranjang kosong | Passed |
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Katalog buku berhasil ditampilkan | Passed |
+| 2 | Tambah buku dan total harga keranjang | Passed |
+| 3 | Light Mode dan Dark Mode berfungsi | Passed |
+| 4 | Checkout berhasil dan keranjang kosong | Passed |
 
 Hasil pengujian: 4 dari 4 pengujian berhasil (100%).
 
@@ -124,4 +186,6 @@ Hasil pengujian: 4 dari 4 pengujian berhasil (100%).
 
 ## Kesimpulan
 
-Aplikasi NusaBookstore berhasil menerapkan state management menggunakan Provider, ChangeNotifier, dan MultiProvider. Pengelolaan keranjang belanja, perhitungan total harga, perubahan tema, serta proses checkout dapat berjalan sesuai hasil pengujian. Seluruh widget test yang dilakukan berhasil tanpa kegagalan.
+Aplikasi NusaBookstore berhasil menerapkan state management menggunakan Provider, ChangeNotifier, dan MultiProvider. CartProvider digunakan untuk mengelola keranjang belanja, penambahan dan pengurangan jumlah buku, serta perhitungan total harga secara otomatis. ThemeProvider digunakan untuk mengelola perubahan tema Light Mode dan Dark Mode secara global.
+
+Berdasarkan hasil Flutter Analyze, tidak ditemukan permasalahan pada source code. Seluruh widget test yang dilakukan juga berhasil dengan tingkat keberhasilan 100%.
