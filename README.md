@@ -1,4 +1,4 @@
-
+﻿
 # NusaBookstore — PPM Sesi 4
 
 ## Identitas Mahasiswa
@@ -67,8 +67,7 @@ screenshots/
 ├── 05_dark_mode.png
 ├── 06_checkout.png
 ├── 07_widget_test.png
-├── 08_tambah_jumlah.png
-└── 09_kurang_jumlah.png
+└── 08_pengaturan_jumlah.png
 ```
 
 ## Cara Menjalankan Aplikasi
@@ -137,17 +136,15 @@ Proses checkout menampilkan notifikasi keberhasilan melalui SnackBar dan mengoso
 
 ![Checkout](screenshots/06_checkout.png)
 
-### 7. Penambahan Jumlah Buku (+)
+### 7. Penambahan dan Pengurangan Jumlah Buku (+/-)
 
 Tombol tambah digunakan untuk meningkatkan jumlah buku dalam keranjang. CartProvider memperbarui jumlah buku, subtotal, dan total pembayaran secara otomatis melalui notifyListeners().
 
-![Tambah Jumlah Buku](screenshots/08_tambah_jumlah.png)
 
-### 8. Pengurangan Jumlah Buku (-)
 
 Tombol kurang digunakan untuk mengurangi jumlah buku dalam keranjang. CartProvider memperbarui jumlah buku, subtotal, dan total pembayaran secara otomatis. Apabila jumlah buku mencapai nol, buku tersebut dihapus dari keranjang.
 
-![Kurang Jumlah Buku](screenshots/09_kurang_jumlah.png)
+![Pengaturan Jumlah Buku](screenshots/08_pengaturan_jumlah.png)
 
 ## Pengujian Aplikasi
 
@@ -189,3 +186,5 @@ Hasil pengujian: 4 dari 4 pengujian berhasil (100%).
 Aplikasi NusaBookstore berhasil menerapkan state management menggunakan Provider, ChangeNotifier, dan MultiProvider. CartProvider digunakan untuk mengelola keranjang belanja, penambahan dan pengurangan jumlah buku, serta perhitungan total harga secara otomatis. ThemeProvider digunakan untuk mengelola perubahan tema Light Mode dan Dark Mode secara global.
 
 Berdasarkan hasil Flutter Analyze, tidak ditemukan permasalahan pada source code. Seluruh widget test yang dilakukan juga berhasil dengan tingkat keberhasilan 100%.
+
+
